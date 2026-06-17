@@ -54,14 +54,13 @@ func commonHeaders(next http.Handler) http.Handler {
 func (app *application) logRequest(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		var (
-			ip      = r.RemoteAddr
-			proto   = r.Proto
-			method  = r.Method
-			uri     = r.URL.RequestURI()
-			traceId = tracing.MustGetTraceContext(r.Context()).TraceId
+			ip     = r.RemoteAddr
+			proto  = r.Proto
+			method = r.Method
+			uri    = r.URL.RequestURI()
 		)
 
-		app.log.Info("recived request", "ip", ip, "proto", proto, "method", method, "uri", uri, "traceId", traceId)
+		app.log.InfoContext(r.Context(), "recived request", "ip", ip, "proto", proto, "method", method, "uri", uri)
 
 		next.ServeHTTP(w, r)
 	})

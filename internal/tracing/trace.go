@@ -18,6 +18,10 @@ type TraceContext struct {
 	Sampled bool
 }
 
+func (tc TraceContext) String() string {
+	return ""
+}
+
 func NewTraceContext() (TraceContext, error) {
 	traceId, spanId, err := GenerateTracingIds()
 
@@ -81,8 +85,6 @@ func WithTraceContext(ctx context.Context, tc TraceContext) context.Context {
 
 func GetTraceContext(ctx context.Context) (TraceContext, bool) {
 	tc, ok := ctx.Value(traceContextKey).(TraceContext)
-
-	fmt.Print(tc)
 	return tc, ok
 }
 

@@ -23,9 +23,12 @@ func main() {
 	dns := flag.String("dns", "web:serverpass@/snippetbox?parseTime=true", "MySQL data source name")
 	flag.Parse()
 
-	logger := slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{
+	baseHandler := slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{
 		Level: slog.LevelDebug,
-	}))
+	})
+
+	traceHandler := NewTraceHandler(baseHandler)
+	logger := slog.New(traceHandler)
 
 	db, err := openDB(*dns)
 	if err != nil {
