@@ -17,7 +17,7 @@ func NewTraceHandler(h slog.Handler) *TraceHandler {
 
 func (h *TraceHandler) Handle(ctx context.Context, r slog.Record) error {
 	if traceContext, ok := tracing.GetTraceContext(ctx); ok {
-		r.AddAttrs(slog.String("traceID", traceContext.TraceId), slog.String("spanID", traceContext.SpanId))
+		r.AddAttrs(slog.String("traceId", traceContext.TraceId), slog.String("spanId", traceContext.SpanId))
 	}
 
 	return h.Handler.Handle(ctx, r)

@@ -20,7 +20,6 @@ func (app application) tracingMiddleware(next http.Handler) http.Handler {
 				return
 			}
 
-			fmt.Print(tc)
 			tc.Sampled = true
 		} else {
 			spanId, err := tracing.GenerateSpanId()
