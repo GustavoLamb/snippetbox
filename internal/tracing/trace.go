@@ -18,10 +18,6 @@ type TraceContext struct {
 	Sampled bool
 }
 
-func (tc TraceContext) String() string {
-	return ""
-}
-
 func NewTraceContext() (TraceContext, error) {
 	traceId, spanId, err := GenerateTracingIds()
 

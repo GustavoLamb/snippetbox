@@ -59,7 +59,7 @@ func (app *application) logRequest(next http.Handler) http.Handler {
 			uri    = r.URL.RequestURI()
 		)
 
-		app.log.InfoContext(r.Context(), "recived request", "ip", ip, "proto", proto, "method", method, "uri", uri)
+		app.log.InfoContext(r.Context(), "Recived request", "ip", ip, "proto", proto, "method", method, "uri", uri)
 
 		next.ServeHTTP(w, r)
 	})
