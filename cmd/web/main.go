@@ -19,6 +19,7 @@ import (
 
 type application struct {
 	log            *slog.Logger
+	users          *models.UserModel
 	snippets       *models.SnippetModel
 	templateCache  map[string]*template.Template
 	formDecoder    *form.Decoder
@@ -60,6 +61,7 @@ func main() {
 
 	app := &application{
 		log:            logger,
+		users:          &models.UserModel{DB: db},
 		snippets:       &models.SnippetModel{DB: db},
 		templateCache:  templateCache,
 		formDecoder:    formDecoder,
