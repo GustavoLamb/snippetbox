@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/GustavoLamb/snippetbox/internal/tracing"
 	"github.com/justinas/nosurf"
 )
 
@@ -12,10 +11,10 @@ func (app application) tracingMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		var err error
 		traceparent := r.Header.Get("traceparent")
-		tc := tracing.ParseTraceparent(traceparent)
+		tc := ParseTraceparent(traceparent)
 
-		if tc.TraceId == "" {
-			tc, err = tracing.NewTraceContext()
+		if tc.TraceID == "" {
+			tc, err = NewTraceContext()
 			if err != nil {
 				app.serverError(w, r, err)
 				return
@@ -23,15 +22,15 @@ func (app application) tracingMiddleware(next http.Handler) http.Handler {
 
 			tc.Sampled = true
 		} else {
-			spanId, err := tracing.GenerateSpanId()
+			spanId, err := GenerateSpanID()
 			if err != nil {
 				app.serverError(w, r, err)
 				return
 			}
-			tc.SpanId = spanId
+			tc.SpanID = spanId
 		}
 
-		ctx := tracing.WithTraceContext(r.Context(), tc)
+		ctx := WithTraceContext(r.Context(), tc)
 
 		next.ServeHTTP(w, r.WithContext(ctx))
 	})

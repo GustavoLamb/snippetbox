@@ -1,4 +1,4 @@
-package tracing
+package main
 
 import (
 	"context"
@@ -8,38 +8,34 @@ import (
 	"strings"
 )
 
-type contexKey string
-
-const traceContextKey contexKey = "trace-context"
-
 type TraceContext struct {
-	TraceId string
-	SpanId  string
+	TraceID string
+	SpanID  string
 	Sampled bool
 }
 
 func NewTraceContext() (TraceContext, error) {
-	traceId, spanId, err := GenerateTracingIds()
+	traceID, spanID, err := GenerateTracingIDs()
 
 	if err != nil {
 		return TraceContext{}, err
 	}
 
 	traceContext := TraceContext{
-		TraceId: traceId,
-		SpanId:  spanId,
+		TraceID: traceID,
+		SpanID:  spanID,
 	}
 
 	return traceContext, nil
 }
 
-func GenerateTracingIds() (traceId string, spanId string, err error) {
-	traceId, err = GenerateTraceId()
+func GenerateTracingIDs() (traceID string, spanID string, err error) {
+	traceID, err = GenerateTraceID()
 	if err != nil {
 		return
 	}
 
-	spanId, err = GenerateSpanId()
+	spanID, err = GenerateSpanID()
 	if err != nil {
 		return
 	}
@@ -47,7 +43,7 @@ func GenerateTracingIds() (traceId string, spanId string, err error) {
 	return
 }
 
-func GenerateTraceId() (string, error) {
+func GenerateTraceID() (string, error) {
 	traceBytes := make([]byte, 16)
 
 	if _, err := rand.Read(traceBytes); err != nil {
@@ -61,7 +57,7 @@ func GenerateTraceId() (string, error) {
 	return hex.EncodeToString(traceBytes), nil
 }
 
-func GenerateSpanId() (string, error) {
+func GenerateSpanID() (string, error) {
 	spanBytes := make([]byte, 8)
 
 	if _, err := rand.Read(spanBytes); err != nil {
@@ -105,8 +101,8 @@ func ParseTraceparent(header string) TraceContext {
 	}
 
 	return TraceContext{
-		TraceId: parts[1],
-		SpanId:  parts[2],
+		TraceID: parts[1],
+		SpanID:  parts[2],
 		Sampled: parts[3] == "01",
 	}
 }

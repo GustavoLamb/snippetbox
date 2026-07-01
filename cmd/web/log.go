@@ -3,8 +3,6 @@ package main
 import (
 	"context"
 	"log/slog"
-
-	"github.com/GustavoLamb/snippetbox/internal/tracing"
 )
 
 type TraceHandler struct {
@@ -16,8 +14,8 @@ func NewTraceHandler(h slog.Handler) *TraceHandler {
 }
 
 func (h *TraceHandler) Handle(ctx context.Context, r slog.Record) error {
-	if traceContext, ok := tracing.GetTraceContext(ctx); ok {
-		r.AddAttrs(slog.String("traceId", traceContext.TraceId), slog.String("spanId", traceContext.SpanId))
+	if traceContext, ok := GetTraceContext(ctx); ok {
+		r.AddAttrs(slog.String("traceID", traceContext.TraceID), slog.String("spanID", traceContext.SpanID))
 	}
 
 	return h.Handler.Handle(ctx, r)
