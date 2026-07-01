@@ -2,4 +2,7 @@ package main
 
 type contextKey string
 
-const traceContextKey = contextKey("trace-context")
+const (
+	isAuthenticatedContextKey = contextKey("isAuthenticated")
+	traceContextKey           = contextKey("trace-context")
+)
