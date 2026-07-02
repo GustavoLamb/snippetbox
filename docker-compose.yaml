@@ -1,0 +1,45 @@
+name: snippetbox
+services:
+  database:
+    container_name: database
+    image: mysql:latest
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - '${DB_PORT}:${DB_PORT}'
+    volumes:
+      - database_data:/var/lib/mysql
+      - ./database/scheme.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ['CMD', 'mysqladmin', 'ping', '-h', 'localhost', '-u', 'root', '-proot_password']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    depends_on:
+      database:
+        condition: service_healthy
+    container_name: snippetbox
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development # <--- Forces docker to stop at the development stage
+    ports:
+      - '${SERVER_PORT}:${SERVER_PORT}'
+      - '40000:40000'
+    volumes:
+      - ./:/app # Syncs code changes instantly
+    security_opt:
+      - 'seccomp:unconfined'
+    cap_add:
+      - SYS_PTRACE
+    env_file:
+      - ./.env
+
+volumes:
+  database_data:

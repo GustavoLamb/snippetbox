@@ -28,7 +28,9 @@ type application struct {
 
 func main() {
 	addr := flag.String("addr", ":4000", "HTTP network address")
-	dns := flag.String("dns", "web:serverpass@/snippetbox?parseTime=true", "MySQL data source name")
+	dns := flag.String("dns", "{DB_USER}:{DB_PASSWORD}@tcp({DB_HOST}:{DB_PORT})/{DB_NAME}?parseTime=true", "MySQL data source name")
+	tlsCertPath := flag.String("tlscert", "./tls/cert.pem", "TLS certificate file path")
+	tlsKeyPath := flag.String("tlskey", "./tls/key.pem", "TLS key file path")
 	flag.Parse()
 
 	baseHandler := slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{
@@ -84,7 +86,7 @@ func main() {
 
 	logger.Info("Starting server", "addr", *addr)
 
-	if err = server.ListenAndServeTLS("./tls/cert.pem", "./tls/key.pem"); err != nil {
+	if err = server.ListenAndServeTLS(*tlsCertPath, *tlsKeyPath); err != nil {
 		logger.Error(err.Error())
 		os.Exit(1)
 	}
