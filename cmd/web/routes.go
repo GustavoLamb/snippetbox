@@ -3,14 +3,14 @@ package main
 import (
 	"net/http"
 
-	"github.com/GustavoLamb/snippetbox/ui"
+	"github.com/GustavoLamb/snippetbox/assets"
 	"github.com/justinas/alice"
 )
 
 func (app *application) routes() http.Handler {
 	mux := http.NewServeMux()
 
-	mux.Handle("GET /static/", http.FileServerFS(ui.Files))
+	mux.Handle("GET /static/", http.FileServerFS(assets.Files))
 
 	dynamic := alice.New(app.sessionManager.LoadAndSave, app.preventCSRF, app.authenticate)
 

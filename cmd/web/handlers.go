@@ -20,7 +20,10 @@ func (app *application) home(w http.ResponseWriter, r *http.Request) {
 	data := app.newTemplateData(r)
 	data.Snippets = snippets
 
-	app.render(w, r, http.StatusOK, "home", data)
+	err = app.render(w, r, http.StatusOK, "home", data)
+	if err != nil {
+		app.serverError(w, r, err)
+	}
 }
 
 func (app *application) snippetView(w http.ResponseWriter, r *http.Request) {
@@ -45,8 +48,10 @@ func (app *application) snippetView(w http.ResponseWriter, r *http.Request) {
 	data := app.newTemplateData(r)
 	data.Snippet = snippet
 
-	app.render(w, r, http.StatusOK, "view", data)
-
+	err = app.render(w, r, http.StatusOK, "view", data)
+	if err != nil {
+		app.serverError(w, r, err)
+	}
 }
 
 type snippetCreateForm struct {
@@ -63,7 +68,10 @@ func (app *application) snippetCreate(w http.ResponseWriter, r *http.Request) {
 		Expires: 365,
 	}
 
-	app.render(w, r, http.StatusOK, "create", data)
+	err := app.render(w, r, http.StatusOK, "create", data)
+	if err != nil {
+		app.serverError(w, r, err)
+	}
 }
 
 func (app *application) snippetCreatePost(w http.ResponseWriter, r *http.Request) {
@@ -83,7 +91,12 @@ func (app *application) snippetCreatePost(w http.ResponseWriter, r *http.Request
 	if !form.Valid() {
 		data := app.newTemplateData(r)
 		data.Form = form
-		app.render(w, r, http.StatusUnprocessableEntity, "create", data)
+
+		err := app.render(w, r, http.StatusUnprocessableEntity, "create", data)
+		if err != nil {
+			app.serverError(w, r, err)
+		}
+
 		return
 	}
 
@@ -108,7 +121,10 @@ func (app *application) userSingup(w http.ResponseWriter, r *http.Request) {
 	data := app.newTemplateData(r)
 	data.Form = userSingupForm{}
 
-	app.render(w, r, http.StatusOK, "signup", data)
+	err := app.render(w, r, http.StatusOK, "signup", data)
+	if err != nil {
+		app.serverError(w, r, err)
+	}
 }
 
 func (app *application) userSingupPost(w http.ResponseWriter, r *http.Request) {
@@ -129,7 +145,12 @@ func (app *application) userSingupPost(w http.ResponseWriter, r *http.Request) {
 	if !form.Valid() {
 		data := app.newTemplateData(r)
 		data.Form = form
-		app.render(w, r, http.StatusUnprocessableEntity, "signup", data)
+
+		err := app.render(w, r, http.StatusUnprocessableEntity, "signup", data)
+		if err != nil {
+			app.serverError(w, r, err)
+		}
+
 		return
 	}
 
@@ -140,7 +161,11 @@ func (app *application) userSingupPost(w http.ResponseWriter, r *http.Request) {
 
 			data := app.newTemplateData(r)
 			data.Form = form
-			app.render(w, r, http.StatusUnprocessableEntity, "signup", data)
+			err := app.render(w, r, http.StatusUnprocessableEntity, "signup", data)
+			if err != nil {
+				app.serverError(w, r, err)
+			}
+
 		} else {
 			app.serverError(w, r, err)
 		}
@@ -163,7 +188,10 @@ func (app *application) userLogin(w http.ResponseWriter, r *http.Request) {
 	data := app.newTemplateData(r)
 	data.Form = userLoginForm{}
 
-	app.render(w, r, http.StatusOK, "login", data)
+	err := app.render(w, r, http.StatusOK, "login", data)
+	if err != nil {
+		app.serverError(w, r, err)
+	}
 }
 
 func (app *application) userLoginPost(w http.ResponseWriter, r *http.Request) {
@@ -183,7 +211,12 @@ func (app *application) userLoginPost(w http.ResponseWriter, r *http.Request) {
 	if !form.Valid() {
 		data := app.newTemplateData(r)
 		data.Form = form
-		app.render(w, r, http.StatusUnprocessableEntity, "login", data)
+
+		err := app.render(w, r, http.StatusUnprocessableEntity, "login", data)
+		if err != nil {
+			app.serverError(w, r, err)
+		}
+
 		return
 	}
 

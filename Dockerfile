@@ -1,7 +1,7 @@
 # ==========================================
 # 1. BASE STAGE (Shared caching for modules)
 # ==========================================
-FROM golang:1.26.4-alpine AS base
+FROM golang:1.27.0-alpine AS base
 WORKDIR /app
 RUN apk add --no-cache git
 COPY go.mod go.sum ./

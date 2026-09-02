@@ -19,8 +19,8 @@ import (
 
 type application struct {
 	log            *slog.Logger
-	users          *models.UserModel
-	snippets       *models.SnippetModel
+	users          models.IUserModel
+	snippets       models.ISnippetModel
 	templateCache  map[string]*template.Template
 	formDecoder    *form.Decoder
 	sessionManager *scs.SessionManager
@@ -71,7 +71,7 @@ func main() {
 	}
 
 	tlsConfig := &tls.Config{
-		CurvePreferences: []tls.CurveID{tls.X25519, tls.CurveP256},
+		MinVersion: tls.VersionTLS13,
 	}
 
 	server := &http.Server{
