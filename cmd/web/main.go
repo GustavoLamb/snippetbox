@@ -24,6 +24,7 @@ type application struct {
 	templateCache  map[string]*template.Template
 	formDecoder    *form.Decoder
 	sessionManager *scs.SessionManager
+	debugMode      bool
 }
 
 func main() {
@@ -31,6 +32,7 @@ func main() {
 	dns := flag.String("dns", "{DB_USER}:{DB_PASSWORD}@tcp({DB_HOST}:{DB_PORT})/{DB_NAME}?parseTime=true", "MySQL data source name")
 	tlsCertPath := flag.String("tlscert", "./tls/cert.pem", "TLS certificate file path")
 	tlsKeyPath := flag.String("tlskey", "./tls/key.pem", "TLS key file path")
+	debugMode := flag.Bool("debug", false, "Enable debug mode")
 	flag.Parse()
 
 	baseHandler := slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{
@@ -68,6 +70,7 @@ func main() {
 		templateCache:  templateCache,
 		formDecoder:    formDecoder,
 		sessionManager: sessionManager,
+		debugMode:      *debugMode,
 	}
 
 	tlsConfig := &tls.Config{

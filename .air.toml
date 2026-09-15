@@ -10,7 +10,7 @@ tmp_dir = "tmp"
   cmd = "go build -o ./tmp/main ./cmd/web"
   delay = 0
   entrypoint = ["./tmp/main", "-addr", ":$SERVER_PORT", "-dns" , "$DB_USER:$DB_PASSWORD@tcp'('$DB_HOST:$DB_PORT')'/$DB_NAME?parseTime=true", "-tlscert", 
-	"$TLS_CERT_FILE_PATH", "-tlskey", "$TLS_KEY_FILE_PATH"]
+	"$TLS_CERT_FILE_PATH", "-tlskey", "$TLS_KEY_FILE_PATH", "-debug", "$DEBUG_MODE"]
   exclude_dir = ["assets", "tmp", "vendor", "testdata", "database"]
   exclude_file = []
   exclude_regex = ["_test.go"]
