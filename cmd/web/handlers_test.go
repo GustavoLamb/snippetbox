@@ -66,6 +66,38 @@ func TestSnippetView(t *testing.T) {
 	}
 }
 
+func TestSnippetCreate(t *testing.T) {
+	app := newTestApplication(t)
+	ts := newTestServer(t, app.routes())
+	defer ts.Close()
+
+	t.Run("Unautenticated", func(t *testing.T) {
+		ts.resetClientCookieJar(t)
+
+		res := ts.get(t, "/snippet/create")
+		assert.Equal(t, res.status, http.StatusSeeOther)
+		assert.Equal(t, res.headers.Get("Location"), "/user/login")
+	})
+
+	t.Run("Authenticated", func(t *testing.T) {
+		ts.resetClientCookieJar(t)
+
+		res := ts.get(t, "/user/login")
+
+		form := url.Values{}
+		form.Add("email", "alice@example.com")
+		form.Add("password", "pa$$word")
+		form.Add("csrf_token", extractCSRFToken(t, res.body))
+
+		ts.postForm(t, "/user/login", form)
+
+		res = ts.get(t, "/snippet/create")
+		assert.Equal(t, res.status, http.StatusOK)
+		assert.True(t, strings.Contains(res.body, "<form action='/snippet/create' method='POST'>"))
+	})
+
+}
+
 func TestUserSignup(t *testing.T) {
 	app := newTestApplication(t)
 	ts := newTestServer(t, app.routes())
@@ -179,5 +211,4 @@ func TestUserSignup(t *testing.T) {
 			assert.True(t, strings.Contains(res.body, tt.wantFormTag))
 		})
 	}
-
 }
