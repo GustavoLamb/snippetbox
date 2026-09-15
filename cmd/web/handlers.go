@@ -269,3 +269,27 @@ func (app *application) userLogoutPost(w http.ResponseWriter, r *http.Request) {
 
 	http.Redirect(w, r, "/", http.StatusSeeOther)
 }
+
+func (app *application) accountView(w http.ResponseWriter, r *http.Request) {
+	id := app.sessionManager.Get(r.Context(), "authenticatedUserID").(int)
+
+	user, err := app.users.Get(id)
+	if err != nil {
+		switch {
+		case errors.Is(err, models.ErrNoRecord):
+			http.Redirect(w, r, "/user/login", http.StatusSeeOther)
+		default:
+			app.serverError(w, r, err)
+		}
+
+		return
+	}
+
+	data := app.newTemplateData(r)
+	data.User = user
+
+	err = app.render(w, r, http.StatusOK, "account", data)
+	if err != nil {
+		app.serverError(w, r, err)
+	}
+}
